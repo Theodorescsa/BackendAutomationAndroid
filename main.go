@@ -27,6 +27,7 @@ import (
 // @securityDefinitions.apikey BearerAuth
 // @in header
 // @name Authorization
+// @description Nhập token theo định dạng: Bearer <token>
 func main() {
 	// 1. Load file .env
 	err := godotenv.Load()

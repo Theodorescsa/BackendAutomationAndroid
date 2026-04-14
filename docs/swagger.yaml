@@ -13,6 +13,27 @@ definitions:
     - email
     - password
     type: object
+  models.HeartbeatRequest:
+    properties:
+      battery:
+        example: 85
+        type: integer
+      current_app:
+        example: com.android.launcher
+        type: string
+      device_id:
+        example: claw-uuid-1234
+        type: string
+      name:
+        example: Samsung S20 - Claw 1
+        type: string
+      status:
+        example: IDLE
+        type: string
+    required:
+    - device_id
+    - status
+    type: object
   models.TokenResponse:
     properties:
       token:
@@ -33,6 +54,32 @@ info:
   title: Droidclaw API
   version: "1.0"
 paths:
+  /devices/heartbeat:
+    post:
+      consumes:
+      - application/json
+      description: Các con Claw gọi API này để cập nhật pin, trạng thái rảnh/bận
+      parameters:
+      - description: Thông tin trạng thái
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.HeartbeatRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Điện thoại báo cáo trạng thái
+      tags:
+      - Devices
   /login:
     post:
       consumes:
@@ -120,6 +167,7 @@ paths:
       - Authentication
 securityDefinitions:
   BearerAuth:
+    description: 'Nhập token theo định dạng: Bearer <token>'
     in: header
     name: Authorization
     type: apiKey

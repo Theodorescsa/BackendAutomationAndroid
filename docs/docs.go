@@ -23,6 +23,48 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/devices/heartbeat": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Các con Claw gọi API này để cập nhật pin, trạng thái rảnh/bận",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Devices"
+                ],
+                "summary": "Điện thoại báo cáo trạng thái",
+                "parameters": [
+                    {
+                        "description": "Thông tin trạng thái",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.HeartbeatRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/login": {
             "post": {
                 "description": "Xác thực và lấy JWT Token",
@@ -173,6 +215,35 @@ const docTemplate = `{
                 }
             }
         },
+        "models.HeartbeatRequest": {
+            "type": "object",
+            "required": [
+                "device_id",
+                "status"
+            ],
+            "properties": {
+                "battery": {
+                    "type": "integer",
+                    "example": 85
+                },
+                "current_app": {
+                    "type": "string",
+                    "example": "com.android.launcher"
+                },
+                "device_id": {
+                    "type": "string",
+                    "example": "claw-uuid-1234"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Samsung S20 - Claw 1"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "IDLE"
+                }
+            }
+        },
         "models.TokenResponse": {
             "type": "object",
             "properties": {
@@ -185,6 +256,7 @@ const docTemplate = `{
     },
     "securityDefinitions": {
         "BearerAuth": {
+            "description": "Nhập token theo định dạng: Bearer \u003ctoken\u003e",
             "type": "apiKey",
             "name": "Authorization",
             "in": "header"

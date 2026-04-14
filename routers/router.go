@@ -2,8 +2,9 @@ package routers
 
 import (
 	"droidclaw/droidclaw-api/controllers"
+	"droidclaw/droidclaw-api/middlewares"
 	_ "droidclaw/droidclaw-api/docs" // Import docs để Swagger hoạt động
-
+	
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
@@ -23,6 +24,15 @@ func SetupRouter() *gin.Engine {
 
 		v1.POST("/register", controllers.Register)
 		v1.POST("/login", controllers.Login)
+
+		// ---------------------------------------------------
+		// NHÓM API CẦN BẢO MẬT (Phải có Token mới được vào)
+		// ---------------------------------------------------
+		protected := v1.Group("/")
+		protected.Use(middlewares.RequireAuth()) 
+		{
+			protected.POST("/devices/heartbeat", controllers.Heartbeat)
+		}
 	}
 
 	return r
