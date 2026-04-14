@@ -1,0 +1,26 @@
+package routers
+
+import (
+	"droidclaw/droidclaw-api/controllers"
+	_ "droidclaw/droidclaw-api/docs" // Import docs để Swagger hoạt động
+
+	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
+)
+
+func SetupRouter() *gin.Engine {
+	r := gin.Default()
+
+	// 1. Route cho giao diện Swagger
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
+	// 2. Nhóm các API v1
+	v1 := r.Group("/api/v1")
+	{
+		// Trỏ đường dẫn /ping tới hàm Ping trong thư mục controllers
+		v1.GET("/ping", controllers.Ping)
+	}
+
+	return r
+}

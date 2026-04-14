@@ -1,0 +1,36 @@
+basePath: /api/v1
+host: localhost:8080
+info:
+  contact:
+    email: admin@droidclaw.local
+    name: Admin Droidclaw
+  description: Đây là server trung tâm quản lý thiết bị và điều phối Task cho hệ thống
+    Droidclaw.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Droidclaw API
+  version: "1.0"
+paths:
+  /ping:
+    get:
+      description: Trả về phản hồi pong nếu server đang hoạt động bình thường
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Kiểm tra trạng thái Server
+      tags:
+      - System
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
