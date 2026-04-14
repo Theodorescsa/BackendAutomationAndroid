@@ -1,5 +1,25 @@
 basePath: /api/v1
-host: localhost:8080
+definitions:
+  models.AuthRequest:
+    properties:
+      email:
+        example: admin@droidclaw.local
+        type: string
+      password:
+        example: admin123
+        minLength: 6
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  models.TokenResponse:
+    properties:
+      token:
+        example: eyJhbGciOiJIUzI1NiIs...
+        type: string
+    type: object
+host: localhost:8082
 info:
   contact:
     email: admin@droidclaw.local
@@ -13,6 +33,40 @@ info:
   title: Droidclaw API
   version: "1.0"
 paths:
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Xác thực và lấy JWT Token
+      parameters:
+      - description: Thông tin đăng nhập
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.AuthRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.TokenResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Đăng nhập
+      tags:
+      - Authentication
   /ping:
     get:
       description: Trả về phản hồi pong nếu server đang hoạt động bình thường
@@ -28,6 +82,42 @@ paths:
       summary: Kiểm tra trạng thái Server
       tags:
       - System
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Tạo tài khoản admin hoặc thiết bị mới
+      parameters:
+      - description: Thông tin đăng ký
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.AuthRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Đăng ký User mới
+      tags:
+      - Authentication
 securityDefinitions:
   BearerAuth:
     in: header

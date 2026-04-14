@@ -20,6 +20,9 @@ func SetupRouter() *gin.Engine {
 	{
 		// Trỏ đường dẫn /ping tới hàm Ping trong thư mục controllers
 		v1.GET("/ping", controllers.Ping)
+
+		v1.POST("/register", controllers.Register)
+		v1.POST("/login", controllers.Login)
 	}
 
 	return r

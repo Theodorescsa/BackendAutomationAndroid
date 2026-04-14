@@ -21,7 +21,7 @@ import (
 // @license.name Apache 2.0
 // @license.url http://www.apache.org/licenses/LICENSE-2.0.html
 
-// @host localhost:8080
+// @host localhost:8082
 // @BasePath /api/v1
 
 // @securityDefinitions.apikey BearerAuth
@@ -43,7 +43,7 @@ func main() {
 	// 4. Chạy Server
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "8080"
+		port = "8082"
 	}
 
 	log.Printf("🚀 Server đang chạy tại http://localhost:%s\n", port)
